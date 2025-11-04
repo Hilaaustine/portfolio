@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather App</title>
+    <style>
+            body { font-family: Arial, sans-serif; text-align: center; background: #f3f4f6; }
+    .app { max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input { padding: 10px; width: 70%; margin-bottom: 10px; }
+    button { padding: 10px; }
+    .result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="app">
+    <h2>Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Search</button>
+    <div class="result" id="result">Weather info will appear here</div>
+  </div>
+
+  
+
+  <script>
+    async function getWeather() {
+      let city = document.getElementById("city").value;
+      if (!city) return alert("Please enter a city");
+
+      let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=6.5&longitude=3.3&current_weather=true`);
+      let data = await res.json();
+
+      document.getElementById("result").innerHTML =
+        `Temperature: ${data.current_weather.temperature}°C <br>
+         Windspeed: ${data.current_weather.windspeed} km/h`;
+    }
+    // async function getWeather() {
+    // let city = document.getElementById("city").value;
+    // if (!city) return alert("Please enter a city");
+
+  //   try {
+  //     let res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}`);
+  //     let geo = await res.json();
+  //     if (!geo.results) throw new Error("City not found");
+
+  //     let { latitude, longitude } = geo.results[0];
+  //     let weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
+  //     let weather = await weatherRes.json();
+
+  //     document.getElementById("result").innerHTML =
+  //       `<h3>${city}</h3>
+  //       <p>🔥 Temperature: ${temp}°C </p>
+  //        <p>🌬 Windspeed: ${wind} km/h</p>`;
+  //   } catch (err) {
+  //     document.getElementById("result").innerHTML = "Error: " + err.message;
+  //   }
+  // }
+
+  </script>
+
+
+</body>
+</html>

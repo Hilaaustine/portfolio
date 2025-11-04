@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do with Storage</title>
+    <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    .app { max-width: 400px; margin: auto; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 5px 0; padding: 5px; background: #f4f4f4; border-radius: 5px; display: flex; justify-content: space-between; }
+    button { margin-left: 10px; }
+  </style>
+
+</head>
+<body>
+    <div class="app">
+    <h2>To-Do App with Storage</h2>
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function renderTasks() {
+      let list = document.getElementById("taskList");
+      list.innerHTML = "";
+      tasks.forEach((task, index) => {
+        let li = document.createElement("li");
+        li.innerHTML = `${task} <button onclick="deleteTask(${index})">❌</button>`;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      let input = document.getElementById("task");
+      let task = input.value.trim();
+      if (task === "") return;
+
+      tasks.push(task);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks();
+      input.value = "";
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    // Load on start
+    renderTasks();
+  </script>
+
+</body>
+</html>
